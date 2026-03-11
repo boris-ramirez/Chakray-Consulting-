@@ -379,18 +379,45 @@ Three users are pre-loaded on startup:
 
 ## Running Tests
 
-Tests require Java 21 and Maven (or use Docker to run them).
+### With Docker (no Java or Maven required)
+
+```bash
+# Run all tests
+docker run --rm -v $(pwd):/app -w /app maven:3.9.6-eclipse-temurin-21 mvn test
+
+# Run only controller tests (HTTP layer – MockMvc)
+docker run --rm -v $(pwd):/app -w /app maven:3.9.6-eclipse-temurin-21 mvn test -Dtest=UserControllerTest
+
+# Run only service tests (business logic – SpringBootTest)
+docker run --rm -v $(pwd):/app -w /app maven:3.9.6-eclipse-temurin-21 mvn test -Dtest=UserServiceTest
+```
+
+### With Maven installed locally
+
+> Requires Java 21 and Maven 3.6.3+
 
 ```bash
 # Run all tests
 mvn test
 
-# Run only unit tests
+# Run only controller tests
 mvn test -Dtest=UserControllerTest
 
 # Run only service tests
 mvn test -Dtest=UserServiceTest
 ```
+
+### Expected output
+
+```
+Tests run: 22, Failures: 0, Errors: 0, Skipped: 0
+BUILD SUCCESS
+```
+
+| Test class | Tests | Description |
+|---|---|---|
+| `UserControllerTest` | 8 | HTTP layer – endpoints, status codes, response body |
+| `UserServiceTest` | 14 | Business logic – CRUD, filters, sorting, validations |
 
 ---
 
