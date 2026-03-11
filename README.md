@@ -382,6 +382,9 @@ Three users are pre-loaded on startup:
 ### With Docker (no Java or Maven required)
 
 ```bash
+# Move into the project folder first
+cd chakray-api
+
 # Run all tests
 docker run --rm -v $(pwd):/app -w /app maven:3.9.6-eclipse-temurin-21 mvn test
 
