@@ -1,0 +1,444 @@
+{
+  "info": {
+    "name": "Chakray REST API",
+    "description": "Collection for the Chakray Java Developer Jr-Mid technical test.\n\nBase URL: http://localhost:8080\n\nSeed users tax_ids: AARR990101XXX | BBRR990202YYY | CCRR990303ZZZ\nSeed password (SHA-1): 7c4a8d09ca3762af61e59520943dc26494f8941b",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080",
+      "type": "string"
+    },
+    {
+      "key": "userId",
+      "value": "",
+      "type": "string",
+      "description": "Set this after creating a user or from GET /users"
+    }
+  ],
+  "item": [
+    {
+      "name": "Users",
+      "item": [
+        {
+          "name": "GET /users – List all users",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/users",
+              "host": ["{{baseUrl}}"],
+              "path": ["users"]
+            },
+            "description": "Returns all users. Password is never included in the response."
+          }
+        },
+        {
+          "name": "GET /users?sortedBy=email",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/users?sortedBy=email",
+              "host": ["{{baseUrl}}"],
+              "path": ["users"],
+              "query": [
+                { "key": "sortedBy", "value": "email" }
+              ]
+            },
+            "description": "Accepted sortedBy values: email | id | name | phone | tax_id | created_at"
+          }
+        },
+        {
+          "name": "GET /users?sortedBy=name",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/users?sortedBy=name",
+              "host": ["{{baseUrl}}"],
+              "path": ["users"],
+              "query": [
+                { "key": "sortedBy", "value": "name" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "GET /users?sortedBy=tax_id",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/users?sortedBy=tax_id",
+              "host": ["{{baseUrl}}"],
+              "path": ["users"],
+              "query": [
+                { "key": "sortedBy", "value": "tax_id" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "GET /users?sortedBy=created_at",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/users?sortedBy=created_at",
+              "host": ["{{baseUrl}}"],
+              "path": ["users"],
+              "query": [
+                { "key": "sortedBy", "value": "created_at" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "GET /users?filter=name co user",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/users?filter=name+co+user",
+              "host": ["{{baseUrl}}"],
+              "path": ["users"],
+              "query": [
+                { "key": "filter", "value": "name+co+user", "description": "name contains 'user'" }
+              ]
+            },
+            "description": "filter format: <field>+<operator>+<value>\nOperators: co (contains) | eq (equals) | sw (starts with) | ew (ends with)"
+          }
+        },
+        {
+          "name": "GET /users?filter=email ew mail.com",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/users?filter=email+ew+mail.com",
+              "host": ["{{baseUrl}}"],
+              "path": ["users"],
+              "query": [
+                { "key": "filter", "value": "email+ew+mail.com", "description": "email ends with 'mail.com'" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "GET /users?filter=tax_id eq AARR990101XXX",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/users?filter=tax_id+eq+AARR990101XXX",
+              "host": ["{{baseUrl}}"],
+              "path": ["users"],
+              "query": [
+                { "key": "filter", "value": "tax_id+eq+AARR990101XXX", "description": "tax_id equals 'AARR990101XXX'" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "GET /users?filter=phone sw +1",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/users?filter=phone+sw+%2B1",
+              "host": ["{{baseUrl}}"],
+              "path": ["users"],
+              "query": [
+                { "key": "filter", "value": "phone+sw+%2B1", "description": "phone starts with '+1' (URL-encoded)" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "GET /users?filter + sortedBy (combined)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/users?filter=name+co+user&sortedBy=email",
+              "host": ["{{baseUrl}}"],
+              "path": ["users"],
+              "query": [
+                { "key": "filter", "value": "name+co+user" },
+                { "key": "sortedBy", "value": "email" }
+              ]
+            },
+            "description": "Filter and sort can be combined."
+          }
+        },
+        {
+          "name": "POST /users – Create user",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "    var json = pm.response.json();",
+                  "    pm.collectionVariables.set('userId', json.id);",
+                  "    console.log('userId saved:', json.id);",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"newuser@mail.com\",\n  \"name\": \"New User\",\n  \"phone\": \"+52 55 123 456 78\",\n  \"password\": \"mySecretPassword\",\n  \"tax_id\": \"RABM850101ABC\",\n  \"addresses\": [\n    {\n      \"id\": 1,\n      \"name\": \"home\",\n      \"street\": \"Main St. 42\",\n      \"country_code\": \"MX\"\n    }\n  ]\n}",
+              "options": {
+                "raw": { "language": "json" }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/users",
+              "host": ["{{baseUrl}}"],
+              "path": ["users"]
+            },
+            "description": "Creates a new user. id is optional (UUID generated if omitted). password is stored AES-256 encrypted and never returned. tax_id must be unique."
+          }
+        },
+        {
+          "name": "POST /users – 400 Invalid RFC",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"bad@mail.com\",\n  \"name\": \"Bad RFC\",\n  \"phone\": \"+52 55 123 456 78\",\n  \"password\": \"pass\",\n  \"tax_id\": \"INVALID\"\n}",
+              "options": {
+                "raw": { "language": "json" }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/users",
+              "host": ["{{baseUrl}}"],
+              "path": ["users"]
+            },
+            "description": "Expects 400 – invalid RFC format."
+          }
+        },
+        {
+          "name": "POST /users – 400 Invalid phone",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"bad2@mail.com\",\n  \"name\": \"Bad Phone\",\n  \"phone\": \"123\",\n  \"password\": \"pass\",\n  \"tax_id\": \"RAAA990101BBB\"\n}",
+              "options": {
+                "raw": { "language": "json" }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/users",
+              "host": ["{{baseUrl}}"],
+              "path": ["users"]
+            },
+            "description": "Expects 400 – invalid phone (less than 10 digits)."
+          }
+        },
+        {
+          "name": "POST /users – 409 Duplicate tax_id",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"dup@mail.com\",\n  \"name\": \"Dup\",\n  \"phone\": \"+1 55 000 000 00\",\n  \"password\": \"pass\",\n  \"tax_id\": \"AARR990101XXX\"\n}",
+              "options": {
+                "raw": { "language": "json" }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/users",
+              "host": ["{{baseUrl}}"],
+              "path": ["users"]
+            },
+            "description": "Expects 409 – tax_id already exists."
+          }
+        },
+        {
+          "name": "PATCH /users/:id – Update user",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Updated Name\",\n  \"email\": \"updated@mail.com\"\n}",
+              "options": {
+                "raw": { "language": "json" }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/users/{{userId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["users", "{{userId}}"]
+            },
+            "description": "Partially updates a user. Only the fields provided are updated. Run POST /users first to populate the {{userId}} variable."
+          }
+        },
+        {
+          "name": "PATCH /users/:id – 404 Not Found",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Ghost\"\n}",
+              "options": {
+                "raw": { "language": "json" }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/users/nonexistent-id",
+              "host": ["{{baseUrl}}"],
+              "path": ["users", "nonexistent-id"]
+            },
+            "description": "Expects 404."
+          }
+        },
+        {
+          "name": "DELETE /users/:id – Delete user",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/users/{{userId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["users", "{{userId}}"]
+            },
+            "description": "Removes a user by id. Returns 204 No Content. Run POST /users first to populate {{userId}}."
+          }
+        },
+        {
+          "name": "DELETE /users/:id – 404 Not Found",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/users/nonexistent-id",
+              "host": ["{{baseUrl}}"],
+              "path": ["users", "nonexistent-id"]
+            },
+            "description": "Expects 404."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "POST /login – Success",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"tax_id\": \"AARR990101XXX\",\n  \"password\": \"7c4a8d09ca3762af61e59520943dc26494f8941b\"\n}",
+              "options": {
+                "raw": { "language": "json" }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/login",
+              "host": ["{{baseUrl}}"],
+              "path": ["login"]
+            },
+            "description": "Authenticate using tax_id as username.\n\nSeed credentials:\n- tax_id: AARR990101XXX | BBRR990202YYY | CCRR990303ZZZ\n- password (SHA-1): 7c4a8d09ca3762af61e59520943dc26494f8941b"
+          }
+        },
+        {
+          "name": "POST /login – user2",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"tax_id\": \"BBRR990202YYY\",\n  \"password\": \"7c4a8d09ca3762af61e59520943dc26494f8941b\"\n}",
+              "options": {
+                "raw": { "language": "json" }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/login",
+              "host": ["{{baseUrl}}"],
+              "path": ["login"]
+            }
+          }
+        },
+        {
+          "name": "POST /login – 401 Invalid credentials",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"tax_id\": \"AARR990101XXX\",\n  \"password\": \"wrongpassword\"\n}",
+              "options": {
+                "raw": { "language": "json" }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/login",
+              "host": ["{{baseUrl}}"],
+              "path": ["login"]
+            },
+            "description": "Expects 401 – wrong password."
+          }
+        },
+        {
+          "name": "POST /login – 401 Unknown tax_id",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"tax_id\": \"ZZZZ000000ZZZ\",\n  \"password\": \"any\"\n}",
+              "options": {
+                "raw": { "language": "json" }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/login",
+              "host": ["{{baseUrl}}"],
+              "path": ["login"]
+            },
+            "description": "Expects 401 – user not found."
+          }
+        }
+      ]
+    }
+  ]
+}
